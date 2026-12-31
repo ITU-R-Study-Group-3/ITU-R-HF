@@ -816,7 +816,7 @@ double AbsorptionFactor(struct ControlPt CP, int month) {
 				Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
 			i =  0   1   2   3   4   5   5   4   6   7   8   0
 	 */
-	i = month;
+	i = (CP.L.lat < 0.0) ? (month + 6) % 12 : month; // Figure 1 shifts the southern months by six
 
 	switch(i) {
 		case JUL:
