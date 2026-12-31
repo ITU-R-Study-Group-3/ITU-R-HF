@@ -126,7 +126,7 @@ void MedianSkywaveFieldStrengthShort(struct PathData *path) {
 
 	// Determine the local time at the midpath point
 	tz = (int)(path->CP[MP].L.lng/(15.0*D2R));
-	mpltime = (int)fmod(path->CP[MP].ltime+tz, 24);
+	mpltime = (int)fmod(path->CP[MP].ltime+tz+24, 24);
 	
 	// Begin E modes median sky-wave field strength calculation
 	// Does a low order E mode exist?
