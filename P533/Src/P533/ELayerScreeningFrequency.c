@@ -141,7 +141,7 @@ double MirrorReflectionHeight(struct PathData path, struct ControlPt CP, double 
 		}
 
         if(xr <= 3.7) {
-			G = -2.102*pow(xr, 4) + 19.50*pow(xr, 3) - 63.15*xr*xr - 44.73;
+			G = -2.102*pow(xr, 4) + 19.50*pow(xr, 3) - 63.15*xr*xr + 90.47*xr - 44.73;
 		}
 		else {
 			G = 19.25;

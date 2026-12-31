@@ -126,7 +126,7 @@ void MedianSkywaveFieldStrengthShort(struct PathData *path) {
 
 	// Determine the local time at the midpath point
 	tz = (int)(path->CP[MP].L.lng/(15.0*D2R));
-	mpltime = (int)fmod(path->CP[MP].ltime+tz, 24);
+	mpltime = (int)fmod(path->CP[MP].ltime+tz+24, 24);
 	
 	// Begin E modes median sky-wave field strength calculation
 	// Does a low order E mode exist?
@@ -816,7 +816,7 @@ double AbsorptionFactor(struct ControlPt CP, int month) {
 				Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
 			i =  0   1   2   3   4   5   5   4   6   7   8   0
 	 */
-	i = month;
+	i = (CP.L.lat < 0.0) ? (month + 6) % 12 : month; // Figure 1 shifts the southern months by six
 
 	switch(i) {
 		case JUL:

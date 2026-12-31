@@ -332,6 +332,10 @@ void IonosphericParameters(struct ControlPt *here, float ****foF2, float ****M3k
 	// determine the fractional "column" j and fractional "row" k for the bilinear interpolation calculation
 	frack =  fabs(here->L.lat/inc) - (int)fabs(here->L.lat/inc); // Fractional row distance
 	fracj =  fabs(here->L.lng/inc) - (int)fabs(here->L.lng/inc); // Fractional column distance
+	// Rows count north and columns count east. South of the equator and west of Greenwich the distances
+	// above are measured from the upper row and from the right column, so take the complement there.
+	if(here->L.lat < 0.0) frack = 1.0 - frack;
+	if(here->L.lng < 0.0) fracj = 1.0 - fracj;
 	for(m=0; m<2; m++) {
 		ned.foF2[m] = BilinearInterpolation(LL.foF2[m], LR.foF2[m], UL.foF2[m], UR.foF2[m], frack, fracj);
 		ned.M3kF2[m] = BilinearInterpolation(LL.M3kF2[m], LR.M3kF2[m], UL.M3kF2[m], UR.M3kF2[m], frack, fracj);
